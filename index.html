@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>mY lITTLE sHOP</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+    
+    <header class="site-header">
+        <div class="container header-inner">
+            <h1 class="logo">mY lITTLE sHOP</h1>
+        </div>
+    </header>
+
+    
+    <main>
+        <section id="products-section" class="container" aria-label="Каталог товаров">
+            <h2 class="visually-hidden">Каталог товаров</h2>
+            <div id="products" class="products-grid">
+            </div>
+        </section>
+    </main>
+
+    <aside id="cart-panel" class="cart-panel" aria-hidden="true" role="complementary">
+        <header class="cart-header">
+            <h3>Корзина</h3>
+            <button id="close-cart" aria-label="Закрыть корзину">×</button>
+        </header>
+        <ul id="cart-items" class="cart-items" aria-live="polite"></ul>
+        <div class="cart-footer">
+            <div>Итого: <strong id="cart-total">0.00 ₽</strong></div>
+            <button id="checkout-btn" class="btn primary" type="button">Оформить заказ</button>
+        </div>
+    </aside>
+
+    <div id="checkout-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <button id="close-modal" class="modal-close" aria-label="Закрыть">×</button>
+            <h3>Оформление заказа</h3>
+            <form id="checkout-form" class="form-grid" novalidate>
+                <div class="form-row">
+                    <label>Имя <input type="text" name="firstName" required></label>
+                </div>
+                <div class="form-row">
+                    <label>Фамилия <input type="text" name="lastName" required></label>
+                </div>
+                <div class="form-row">
+                    <label>Адрес доставки <input type="text" name="address" required></label>
+                </div>
+                <div class="form-row">
+                    <label>Контактный номер <input type="tel" name="phone" required pattern="[\d\+\-\s\(\)]{6,}"></label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn primary">Создать заказ</button>
+                </div>
+            </form>
+            <div id="order-message" class="order-message" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <button id="open-cart" class="cart-fab">
+        🛒 <span id="cart-count">0</span>
+    </button>
+    
+    <script defer src="/js/script.js"></script>
+</body>
+</html>
